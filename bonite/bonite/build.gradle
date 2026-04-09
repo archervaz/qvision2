@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+group = 'co.tu360'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+def cucumberVersion = '7.18.0'
+
+dependencies {
+    implementation 'org.seleniumhq.selenium:selenium-java:4.22.0'
+    implementation 'io.github.bonigarcia:webdrivermanager:5.9.1'
+
+    // === LIBRERÍA PARA DATOS ALEATORIOS ===
+    implementation 'com.github.javafaker:javafaker:1.0.2'
+
+    implementation "io.cucumber:cucumber-java:$cucumberVersion"
+    testImplementation "io.cucumber:cucumber-junit:$cucumberVersion"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine'
+}
+
+test {
+    useJUnitPlatform()
+}
